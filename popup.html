@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt &amp; Expense CSV Exporter for Booking.com</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand-row">
+        <img src="icons/icon48.png" alt="" class="brand-icon" width="28" height="28">
+        <div>
+          <h1 class="app-title">Booking.com Exporter</h1>
+          <p class="app-subtitle">Expense CSV &amp; printable receipts</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="help-btn" type="button" class="icon-btn icon-btn-help" title="How to use" aria-label="Show how to use guide" aria-expanded="false" aria-controls="help-card">
+          ?
+        </button>
+        <button id="rescan-btn" type="button" class="icon-btn" title="Rescan current Booking.com page" aria-label="Rescan Booking.com trips page">
+          Rescan
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible "How to Use" Guide for Everyday Users -->
+    <section id="help-card" class="card help-card hidden" aria-label="How to use Booking.com Exporter">
+      <div class="help-header">
+        <h2 class="help-title">How to Use (3 Quick Steps)</h2>
+        <button id="close-help-btn" type="button" class="help-close-btn" aria-label="Close guide">Close</button>
+      </div>
+      <ol class="help-steps">
+        <li><strong>Open Booking.com My Trips</strong> while signed in to your account.</li>
+        <li><strong>Scan your stays:</strong> if past trips are grouped by city, click <em>Scan All Trips</em> to gather all bookings into one list.</li>
+        <li><strong>Export or download:</strong>
+          <ul class="help-sublist">
+            <li><strong>Export CSV</strong> automatically fetches confirmation numbers &amp; country codes and saves an Excel-ready expense sheet (pick <em>Europe / Italy</em> for <code>;</code> &amp; <code>58,74</code> decimals, or <em>US / Global</em> for <code>,</code> &amp; <code>58.74</code>).</li>
+            <li><strong>Download Receipts</strong> saves printable <code>.html</code> confirmations. Open any file and press <strong>Ctrl+P &rarr; Save as PDF</strong>.</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="help-privacy">100% local in your browser &mdash; your bookings and login session never leave your device.</p>
+    </section>
+
+    <!-- Alert / Session Warning / Error Banner -->
+    <section id="alert-banner" class="alert-banner hidden" role="alert" aria-live="assertive">
+      <p id="alert-title" class="alert-title"></p>
+      <p id="alert-message" class="alert-message"></p>
+    </section>
+
+    <!-- Shared Queue Progress Card (used by Deep Scan, CSV Enrichment, and Receipt Download) -->
+    <section id="progress-card" class="card progress-card hidden" aria-live="polite">
+      <div class="progress-header">
+        <span id="progress-label" class="progress-label">Preparing...</span>
+        <span id="progress-counter" class="progress-counter">0 / 0</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-fill"></div>
+      </div>
+      <div class="progress-footer">
+        <span id="progress-detail" class="progress-detail">Rate-limited sequential queue (400-600ms delay)</span>
+        <button id="cancel-queue-btn" type="button" class="btn-link-danger">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Shared Completion Summary Card -->
+    <section id="summary-card" class="card summary-card hidden" aria-live="polite">
+      <p id="summary-text" class="summary-text"></p>
+      <ul id="summary-errors" class="summary-errors hidden"></ul>
+    </section>
+
+    <!-- Loading State -->
+    <section id="state-loading" class="card state-card" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 class="state-heading">Scanning Booking.com trips...</h2>
+      <p class="state-text">Reading reservations from your active My Trips tab.</p>
+    </section>
+
+    <!-- Incompatible Page State -->
+    <section id="state-incompatible" class="card state-card hidden" aria-live="polite">
+      <div class="state-badge state-badge-warn" aria-hidden="true">!</div>
+      <h2 class="state-heading">Open Booking.com My Trips</h2>
+      <p id="incompatible-text" class="state-text">
+        This extension works directly on your Booking.com <strong>Bookings &amp; Trips</strong> page.
+      </p>
+      <ol class="onboarding-steps">
+        <li>Click the button below and sign in to Booking.com.</li>
+        <li>Reopen this extension icon to scan your trips.</li>
+        <li>Export your Excel CSV or batch-download receipts.</li>
+      </ol>
+      <div class="state-actions">
+        <button id="open-mytrips-btn" type="button" class="btn btn-primary">Open Booking.com My Trips</button>
+      </div>
+    </section>
+
+    <!-- Empty / Overview Trip Folders State -->
+    <section id="state-empty" class="card state-card hidden" aria-live="polite">
+      <div id="empty-badge" class="state-badge state-badge-muted" aria-hidden="true">0</div>
+      <h2 id="empty-heading" class="state-heading">No Bookings Found</h2>
+      <p id="empty-text" class="state-text">
+        No reservations were detected on this page. Make sure you are signed in and scroll to load your trips, then rescan.
+      </p>
+      <div class="state-actions">
+        <button id="deep-scan-btn" type="button" class="btn btn-primary hidden">Scan All Trips</button>
+        <button id="empty-rescan-btn" type="button" class="btn btn-secondary">Rescan Page</button>
+        <button id="reload-tab-btn" type="button" class="btn btn-ghost hidden">Reload Tab</button>
+      </div>
+    </section>
+
+    <!-- Trips Content State -->
+    <section id="state-ready" class="ready-view hidden">
+      <div class="card toolbar-card">
+        <label class="select-all-label">
+          <input id="select-all-checkbox" type="checkbox" checked>
+          <span id="selection-summary">0 trips selected</span>
+        </label>
+        <div class="toolbar-right">
+          <button id="ready-deep-scan-btn" type="button" class="btn-pill-action hidden"></button>
+          <span id="total-badge" class="count-pill">0 found</span>
+        </div>
+      </div>
+
+      <!-- Trips List -->
+      <ul id="trips-list" class="trips-list" aria-label="Detected Booking.com reservations"></ul>
+
+      <!-- Discrete Excel / CSV Format Selector -->
+      <div class="card csv-options-bar">
+        <label for="csv-delimiter-select" class="csv-options-label">Excel CSV format</label>
+        <select id="csv-delimiter-select" class="csv-select" aria-label="Excel CSV regional format">
+          <option value=",">US / Global ( , &nbsp;|&nbsp; 12.50 )</option>
+          <option value=";">Europe / Italy ( ; &nbsp;|&nbsp; 12,50 )</option>
+        </select>
+      </div>
+
+      <!-- Primary Action Footer -->
+      <footer class="actions-bar">
+        <button id="export-csv-btn" type="button" class="btn btn-secondary">Export CSV</button>
+        <button id="download-receipts-btn" type="button" class="btn btn-primary">Download Receipts</button>
+      </footer>
+      <p class="footer-tip">Keep popup open while exporting. Open saved receipts &amp; press Ctrl+P to save as PDF.</p>
+    </section>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

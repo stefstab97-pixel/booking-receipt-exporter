@@ -1,0 +1,13 @@
+# Local build artifacts (re-generated via `python package_release.py`)
+dist/
+*.zip
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+*.log
+.env

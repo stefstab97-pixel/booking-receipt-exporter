@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Receipt &amp; Expense CSV Exporter for Booking.com</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --navy: #003580;
+      --blue: #006ce4;
+      --highlight-bg: #eff6ff;
+      --highlight-border: #bfdbfe;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px 56px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px 20px;
+      }
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+
+    .meta {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .summary-box {
+      background: var(--highlight-bg);
+      border: 1px solid var(--highlight-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 20px 0 26px;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    code {
+      background: #f1f5f9;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Privacy Policy — Receipt &amp; Expense CSV Exporter for Booking.com</h1>
+      <p class="meta"><strong>Effective Date:</strong> December 22, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> December 22, 2026</p>
+    </header>
+
+    <div class="summary-box">
+      <strong>Privacy Summary:</strong> 100% of processing happens locally in your browser. Receipt &amp; Expense CSV Exporter for Booking.com does not collect, store on external servers, transmit, sell, or share any personal data.
+    </div>
+
+    <h2>1. Overview &amp; Non-Affiliation Notice</h2>
+    <p>
+      <strong>Receipt &amp; Expense CSV Exporter for Booking.com</strong> ("the Extension") helps business and leisure travelers export their reservation history from <code>https://secure.booking.com/mytrips</code> into an Excel-compatible CSV file and batch-download printable receipts directly to their local computer.
+    </p>
+    <p>
+      This Extension is an independent browser tool and is <strong>not</strong> affiliated with, endorsed by, sponsored by, or officially connected to Booking.com B.V. or Booking Holdings Inc.
+    </p>
+
+    <h2>2. Data Accessed Locally in Your Browser</h2>
+    <p>
+      The Extension operates exclusively when you open its popup on your Booking.com My Trips page (<code>https://secure.booking.com/mytrips*</code>). It reads only the reservation details currently displayed on your page:
+    </p>
+    <ul>
+      <li>Property/hotel name, stay dates, destination city, price, currency, and printable receipt link (<code>isPrintView=1</code>).</li>
+      <li>When you click <strong>Download Receipts</strong>, your browser fetches the selected printable receipt documents directly from <code>https://secure.booking.com/</code> using your active logged-in session and saves them directly to your local Downloads folder.</li>
+    </ul>
+
+    <h2>3. Zero Collection, Storage, or External Transmission</h2>
+    <ul>
+      <li><strong>No External Servers:</strong> The Extension has no backend server and never sends your bookings, cookies, authentication tokens, browsing history, or files to the developer or any third party.</li>
+      <li><strong>No Persistent Local Storage:</strong> Extracted trip data stays strictly in temporary popup memory while the popup is open and is discarded automatically when closed. No data is persisted to <code>localStorage</code> or <code>chrome.storage</code>.</li>
+      <li><strong>No Tracking or Remote Code:</strong> The Extension contains zero analytics, zero telemetry, zero ads, and zero remote hosted code.</li>
+      <li><strong>Strict Origin Pinning:</strong> Receipt requests are restricted strictly to <code>https://secure.booking.com/</code> over HTTPS; off-origin redirects are automatically blocked.</li>
+    </ul>
+
+    <h2>4. Permissions Explained</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Why It Is Needed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>activeTab</code></td>
+          <td>Checks whether the active tab is on <code>https://secure.booking.com/mytrips*</code> when you click the toolbar icon and queries the local content script to read visible trips on demand.</td>
+        </tr>
+        <tr>
+          <td><code>downloads</code></td>
+          <td>Saves locally generated <code>.csv</code> reports and downloaded <code>.html</code>/<code>.pdf</code> receipts directly to your computer's Downloads folder with sanitized filenames.</td>
+        </tr>
+        <tr>
+          <td><code>https://secure.booking.com/*</code></td>
+          <td>Registers the local parser on <code>https://secure.booking.com/mytrips*</code> and allows your browser to fetch printable receipts from <code>https://secure.booking.com/</code> sequentially with built-in rate limiting.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Store User Data Policy &amp; Limited Use Compliance</h2>
+    <p>
+      The Extension complies fully with the <strong>Chrome Web Store User Data Policy</strong> (including Limited Use requirements) and <strong>Microsoft Edge Add-ons Developer Policies</strong>. User data is never sold, transferred to third parties, or used for advertising, profiling, creditworthiness, or any purpose outside the Extension's single export functionality.
+    </p>
+
+    <h2>6. Your Privacy Rights (GDPR / CCPA)</h2>
+    <p>
+      Because the developer does not collect, receive, or retain any personal data, you maintain full custody of all exported files on your device. Uninstalling the Extension from your browser removes it completely with no remote data remaining.
+    </p>
+
+    <h2>7. Changes &amp; Contact</h2>
+    <p>
+      Any future material changes to this Privacy Policy will be published on this page with an updated effective date prior to releasing an updated extension version.
+    </p>
+    <p>
+      For support or privacy questions, contact: <a href="mailto:stef.stab97@gmail.com">stef.stab97@gmail.com</a>
+    </p>
+
+    <footer>
+      &copy; 2026 Receipt &amp; Expense CSV Exporter for Booking.com. Independent browser extension — local-only processing.
+    </footer>
+  </main>
+</body>
+</html>

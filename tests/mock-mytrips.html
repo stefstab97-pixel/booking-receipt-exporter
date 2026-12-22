@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bookings &amp; Trips — Booking.com (Anonymized Mock)</title>
+</head>
+<body>
+  <header class="b87e236937 c9912ab011">
+    <nav>
+      <a href="https://www.booking.com/index.html">Booking.com</a>
+      <a href="https://www.booking.com/help.html">Help</a>
+      <a href="https://secure.booking.com/mytrips">My Trips</a>
+    </nav>
+  </header>
+
+  <main class="a1109ff321">
+    <h1 class="e1eebb6a1e">Bookings &amp; Trips</h1>
+
+    <!-- Upcoming Trips Section using semantic <ul>/<li> and deliberate obfuscated CSS classes -->
+    <section class="f40293ab12">
+      <h2 class="d0012ab345">Upcoming trips</h2>
+      <ul class="c82435a4b8">
+        <!-- Trip 1: EUR with space thousands + comma decimal, strikethrough old price, city tax note, duplicate links, special chars in hotel -->
+        <li class="b87e236937">
+          <div class="x99a1200">
+            <a href="https://secure.booking.com/mybooking.html?bn=4189234567">
+              <img src="placeholder.jpg" alt="Hotel photo">
+            </a>
+            <div class="y88b2311">
+              <h3 class="z77c3422">Grand Hotel &quot;Palace&quot; / Spa: Milano</h3>
+              <p class="q11d4533">12 May 2026 – 15 May 2026 · Milan</p>
+              <div class="r22e5644">
+                <span>Confirmed</span>
+                <span>3 nights</span>
+              </div>
+              <div class="s33f6755">
+                <del>€ 1.500,00</del>
+                <span>Includes € 18,00 city tax</span>
+                <strong>€ 1&nbsp;250,50</strong>
+              </div>
+              <a href="https://secure.booking.com/mybooking.html?aid=304142&amp;bn=4189234567&amp;pincode=8842#top">View booking</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Trip 2: USD with US formatting, nested split currency spans, relative URL, <address> substring of hotel name -->
+        <li class="b87e236937">
+          <div class="x99a1200">
+            <h3 class="z77c3422">San Francisco Inn, Downtown</h3>
+            <address class="m44a8899">San Francisco</address>
+            <p class="q11d4533">May 20 – 23, 2026</p>
+            <div class="s33f6755">
+              <span><span>$</span></span><span>1,480.00</span>
+            </div>
+            <a href="/mybooking.html?aid=304142&amp;bn=5510928374&amp;pincode=1209">Manage booking</a>
+          </div>
+        </li>
+
+        <!-- Trip 3: GBP with <time datetime>, action <button>, combined status span, existing isPrintView=0 -->
+        <li class="b87e236937">
+          <article class="k55b9900">
+            <h3 class="z77c3422">The Kensington Arms</h3>
+            <div>
+              <span>Confirmed</span>
+              <span>London</span>
+            </div>
+            <time datetime="2026-07-04">4 Jul 2026 - 6 Jul 2026</time>
+            <button type="button">Message property</button>
+            <p class="s33f6755">£ 389.95</p>
+            <a href="https://secure.booking.com/mybooking.en-gb.html?bn=6620192837&amp;isPrintView=0">See confirmation</a>
+          </article>
+        </li>
+
+        <!-- Trip 4: CHF with Swiss apostrophe thousands and German ordinal date -->
+        <li class="b87e236937">
+          <div class="x99a1200">
+            <h3 class="z77c3422">Alpenblick Boutique Hotel</h3>
+            <p class="q11d4533">12. Mai 2026 – 15. Mai 2026</p>
+            <span class="m44a8899">Zürich</span>
+            <p class="s33f6755">CHF 1'290.50</p>
+            <a href="https://secure.booking.com/mybooking.html?bn=7731049281">View booking</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Past Trips Section using plain <div> wrappers (tests sibling <h2> isolation & fallbacks) -->
+    <div class="g66c0011">
+      <h2 class="d0012ab345">Past trips</h2>
+      <p class="intro-noise">Showing your completed stays</p>
+
+      <!-- Trip 5: Missing City and Price -> safe "N/A" fallbacks, ISO date range -->
+      <div class="h77d1122">
+        <h3 class="z77c3422">Airport Transit Pod</h3>
+        <p class="q11d4533">2026-09-10 - 2026-09-11</p>
+        <span>Completed</span>
+        <a href="https://secure.booking.com/mybooking.html?bn=8842109384">Book again</a>
+      </div>
+
+      <!-- Trip 6: Cross-year French date range, suffix EUR preferred over approx USD -->
+      <div class="h77d1122">
+        <h3 class="z77c3422">Hôtel de la Paix</h3>
+        <p class="q11d4533">30 déc. - 2 janv. 2026 · Paris</p>
+        <p class="s33f6755">245,50 € (approx. $265.00)</p>
+        <a href="https://secure.booking.com/mybooking.html?bn=9953210495">View booking</a>
+      </div>
+
+      <!-- Trip 7: Real-world anonymized Booking.com archived summary card wrapped inside <a> (no bn param, Italian locale) -->
+      <a href="https://secure.booking.com/mybooking_archivedsummary.it.html?label=mock-label&amp;sid=mock-sid&amp;aid=304142&amp;auth_key=mock-auth-key&amp;isPrintView=1" target="_blank">
+        <div>
+          <div>
+            <div>
+              <div><picture><img alt="Nordic Valley Apartments &amp; Rooms"></picture></div>
+              <div>
+                <h3>Nordic Valley Apartments &amp; Rooms</h3>
+                <div><span>19 dic 2022 - 20 dic 2022</span><span>Selfoss</span></div>
+                <div>Completata</div>
+              </div>
+              <div><div>€&nbsp;81</div></div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Malicious / Off-Origin / Non-Booking Noise (MUST be ignored) -->
+    <aside class="noise-container">
+      <div>
+        <h3>Phishing Trap Hotel</h3>
+        <p>10 Aug 2026</p>
+        <p>€ 99.00</p>
+        <a href="https://evil.example/mybooking.html?bn=99999">View booking</a>
+        <a href="javascript:alert('mybooking')">Malicious JS</a>
+        <a href="https://secure.booking.com:8443/mybooking.html?bn=99998">Bad Port</a>
+        <a href="https://attacker:pw@secure.booking.com/mybooking.html?bn=99997">Bad Userinfo</a>
+        <a href="http://secure.booking.com/mybooking.html?bn=99996">Insecure HTTP</a>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

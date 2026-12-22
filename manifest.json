@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Receipt & Expense CSV Exporter for Booking.com",
+  "version": "1.1.0",
+  "description": "Export Booking.com trips to Excel CSV (EU/US) and batch-download printable receipts for expense reports. 100% local & private.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Receipt & Expense CSV Exporter for Booking.com",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://secure.booking.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://secure.booking.com/mytrips*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none';"
+  }
+}
